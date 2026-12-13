@@ -57,7 +57,7 @@ const displayUrl = url.replace(/^https?:\/\//, '').replace(/\/$/, '')
       <img
         id="browser-img"
         src="/images/dashboard.webp"
-        alt="Progress Tab dashboard"
+        alt="Example dashboard with a daily time chart, photos, to-dos and milestones"
         class="w-full transition-opacity duration-300"
         loading="lazy"
         decoding="async"
@@ -81,6 +81,7 @@ const displayUrl = url.replace(/^https?:\/\//, '').replace(/\/$/, '')
   const hotspot = document.getElementById('progress-hotspot') as HTMLButtonElement
   const body    = document.getElementById('browser-body') as HTMLDivElement
 
+  const dashboardAlt = img.alt
   let progressLoaded = false
   let showingProgress = false
 
@@ -89,6 +90,7 @@ const displayUrl = url.replace(/^https?:\/\//, '').replace(/\/$/, '')
     hotspot.style.display = 'none'
     img.style.cursor = 'pointer'
     img.title = 'Click to go back'
+    img.alt = 'Example Progress page with a timer, streak and 30-day chart'
 
     body.scrollTop = 0
 
@@ -116,6 +118,7 @@ const displayUrl = url.replace(/^https?:\/\//, '').replace(/\/$/, '')
     img.height = 1316
     img.style.cursor = ''
     img.title = ''
+    img.alt = dashboardAlt
     hotspot.style.display = ''
   })
 </script>

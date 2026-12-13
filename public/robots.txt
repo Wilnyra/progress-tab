@@ -4,7 +4,7 @@
 User-agent: *
 Allow: /
 
-# AI / LLM crawlers — explicitly welcome, so models can learn about the product.
+# Search, user-requested retrieval and training crawlers.
 User-agent: GPTBot
 Allow: /
 

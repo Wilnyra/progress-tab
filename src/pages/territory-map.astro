@@ -1,0 +1,53 @@
+---
+import Guide from '@/layouts/Guide.astro'
+---
+
+<Guide
+  title="How the territory map works"
+  description="In Progress Tab, each full hour you log in a single day earns one map credit. You choose where to spend your credits on a personal map."
+>
+  <h2>When do I start earning credits?</h2>
+  <p>
+    Sign in and open Progress, then choose Map. The app starts counting time for
+    credits when it creates your map. Earlier sessions still count toward your
+    progress history.
+  </p>
+
+  <h2>Can I combine shorter sessions?</h2>
+  <p>
+    Yes. Progress Tab adds up sessions for each local calendar day. A partial
+    hour counts toward your next credit until the end of that day.
+  </p>
+  <table>
+    <caption>Example week after activating the map</caption>
+    <thead>
+      <tr><th scope="col">Day</th><th scope="col">Sessions</th><th scope="col">Credits earned</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Mon</th><td>25 min + 35 min</td><td>1</td></tr>
+      <tr><th scope="row">Tue</th><td>45 min</td><td>0</td></tr>
+      <tr><th scope="row">Wed</th><td>15 min</td><td>0</td></tr>
+      <tr><th scope="row">Thu</th><td>2 hr 10 min</td><td>2</td></tr>
+    </tbody>
+  </table>
+  <p>
+    The four days add up to 4 hours and 10 minutes. You earn 3 credits because
+    Tuesday’s 45 minutes and Wednesday’s 15 minutes fall on separate days.
+  </p>
+
+  <h2>What can I claim with three credits?</h2>
+  <p>
+    Choose three regular land cells at one credit each, or one hard cell for
+    three credits. Water stays off limits. Select the land you want on the Map
+    tab and confirm your claim.
+  </p>
+
+  <h2>What happens if I take a break?</h2>
+  <p>
+    You can skip three consecutive days without losing territory. Starting
+    with the fourth day in a row without logged time, you lose one owned cell
+    per missed day, beginning with your most recent claim. Logging time
+    breaks the run of missed days, even if the session is shorter than an hour.
+  </p>
+  <p>For a practical example, see <a href="/study-time-tracker/">how to log a week of study</a>.</p>
+</Guide>

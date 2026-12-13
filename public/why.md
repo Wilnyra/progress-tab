@@ -1,6 +1,6 @@
 # Why this project exists
 
-> Markdown mirror of https://progress-tab.vercel.app/why. The origin story behind Progress Tab — a personal account of tracking meaningful progress and building lasting habits.
+> [The origin story behind Progress Tab](https://progress-tab.vercel.app/why/) — a personal account of tracking meaningful progress and building lasting habits.
 
 A few years ago, I realized something.
 

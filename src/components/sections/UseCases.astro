@@ -18,7 +18,6 @@
 
       <article
         data-scroll-reveal
-        style="transition-delay: 0s"
         class="group rounded-3xl border border-border/60 bg-surface p-6 sm:p-8 transition hover:border-border"
       >
         <div class="mb-6 h-40 rounded-2xl bg-gradient-to-br from-time/25 via-surface to-surface flex items-center justify-center">
@@ -30,12 +29,12 @@
           </svg>
         </div>
         <h3 class="mb-2 font-semibold text-foreground">Learn a language</h3>
-        <p class="text-muted">Keep the streak alive and watch fluency compound, day after day.</p>
+        <p class="text-muted">Time a conversation lesson and a vocabulary review. Add a note to each so you can tell them apart later.</p>
       </article>
 
       <article
         data-scroll-reveal
-        style="transition-delay: 0.1s"
+        style="animation-delay: 0.1s"
         class="group rounded-3xl border border-border/60 bg-surface p-6 sm:p-8 transition hover:border-border"
       >
         <div class="mb-6 h-40 rounded-2xl bg-gradient-to-br from-momentum/25 via-surface to-surface flex items-center justify-center">
@@ -46,12 +45,12 @@
           </svg>
         </div>
         <h3 class="mb-2 font-semibold text-foreground">Train your body</h3>
-        <p class="text-muted">Log every session and turn workouts into momentum you can see.</p>
+        <p class="text-muted">Log a workout after you finish. Check your active days and longest streak in the All view.</p>
       </article>
 
       <article
         data-scroll-reveal
-        style="transition-delay: 0.2s"
+        style="animation-delay: 0.2s"
         class="group rounded-3xl border border-border/60 bg-surface p-6 sm:p-8 transition hover:border-border"
       >
         <div class="mb-6 h-40 rounded-2xl bg-gradient-to-br from-time/20 via-momentum/10 to-surface flex items-center justify-center">
@@ -65,40 +64,11 @@
             <line x1="19" y1="12" x2="21" y2="12" />
           </svg>
         </div>
-        <h3 class="mb-2 font-semibold text-foreground">Prep for the big day</h3>
-        <p class="text-muted">Exam, interview, or launch — see the runway shrink and arrive ready.</p>
+        <h3 class="mb-2 font-semibold text-foreground">Study for an exam</h3>
+        <p class="text-muted">Use the 7D chart to see which days you found time to study.</p>
+        <a href="/study-time-tracker/" class="mt-4 inline-block text-momentum hover:underline">See a study log example →</a>
       </article>
 
     </div>
   </div>
 </section>
-
-<style>
-  [data-scroll-reveal] {
-    opacity: 0;
-    transform: translateY(44px);
-    transition:
-      opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  [data-scroll-reveal].is-visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-</style>
-
-<script>
-  document.querySelectorAll<HTMLElement>('[data-scroll-reveal]').forEach((el) => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          el.classList.add('is-visible')
-          observer.disconnect()
-        }
-      },
-      { threshold: 0.12 }
-    )
-    observer.observe(el)
-  })
-</script>

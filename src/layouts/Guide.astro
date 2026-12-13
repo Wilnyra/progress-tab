@@ -1,0 +1,54 @@
+---
+import Layout from './Layout.astro'
+import Header from '@/components/layout/Header.astro'
+import Footer from '@/components/layout/Footer.astro'
+import Button from '@/components/ui/Button.astro'
+import { APP_URL } from '@/lib/config'
+
+interface Props {
+  title: string
+  description: string
+}
+
+const { title, description } = Astro.props
+---
+
+<Layout title={title + ' | Progress Tab'} description={description}>
+  <Header />
+  <main class="mx-auto max-w-3xl px-5 pb-24 pt-32 sm:px-8 sm:pt-40">
+    <h1 class="font-display text-hero">{title}</h1>
+    <p class="mt-6 text-xl leading-relaxed text-foreground/90">{description}</p>
+    <div class="guide">
+      <slot />
+    </div>
+    <div class="mt-12 flex flex-wrap items-center gap-6">
+      <Button href={APP_URL}>Open the app</Button>
+      <a class="text-muted hover:text-foreground" href="/#faq">More questions</a>
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .guide :global(h2) {
+    @apply mb-3 mt-10 text-2xl font-semibold tracking-tight;
+  }
+  .guide :global(p) {
+    @apply mb-4 text-lg leading-relaxed text-muted;
+  }
+  .guide :global(a) {
+    @apply text-momentum underline underline-offset-4;
+  }
+  .guide :global(table) {
+    @apply my-6 w-full text-left text-sm tabular-nums sm:text-base;
+  }
+  .guide :global(caption) {
+    @apply pb-3 text-left text-sm text-muted;
+  }
+  .guide :global(th), .guide :global(td) {
+    @apply border-b border-border py-3 pr-3;
+  }
+  .guide :global(tr > :last-child) {
+    @apply pr-0 text-right text-momentum;
+  }
+</style>

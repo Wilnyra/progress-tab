@@ -2,13 +2,12 @@
 import Button from '@/components/ui/Button.astro'
 import ArrowRight from '@/components/ui/ArrowRight.astro'
 import MomentumChart from '@/components/chart/MomentumChart.astro'
-import { APP_URL } from '@/lib/config'
+import { APP_URL, DESCRIPTION } from '@/lib/config'
 ---
 
 <section
   id="top"
-  class="relative flex flex-col overflow-hidden"
-  style="min-height: max(100svh, 780px)"
+  class="relative flex flex-col overflow-hidden lg:min-h-[max(100svh,780px)]"
 >
   <div
     class="relative z-10 mx-auto w-full max-w-container px-5 pt-28 sm:px-8 sm:pt-32 lg:px-12 lg:pt-44"
@@ -25,8 +24,7 @@ import { APP_URL } from '@/lib/config'
         class="text-fluid-lead mt-6 max-w-lg text-muted animate-fade-up sm:mt-8"
         style="animation-delay:0.18s"
       >
-        Progress Tab helps you stay consistent, build momentum, and finish
-        what you start.
+        {DESCRIPTION}
       </p>
 
       <div
@@ -42,7 +40,7 @@ import { APP_URL } from '@/lib/config'
   </div>
 
   <div
-    class="pointer-events-none relative z-0 mt-2 min-h-[260px] px-2 sm:mt-4 sm:px-6 lg:absolute lg:inset-y-0 lg:left-1/2 lg:-translate-x-1/2 lg:-translate-y-[18%] lg:mt-0 lg:w-full lg:max-w-container lg:px-12"
+    class="pointer-events-none relative z-0 mt-2 px-2 sm:mt-4 sm:px-6 lg:absolute lg:inset-y-0 lg:left-1/2 lg:-translate-x-1/2 lg:translate-y-[clamp(-18%,760px_-_100%,0px)] lg:mt-0 lg:w-full lg:max-w-container lg:px-12"
   >
     <MomentumChart />
   </div>

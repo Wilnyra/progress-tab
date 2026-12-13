@@ -3,6 +3,8 @@ import Layout from '@/layouts/Layout.astro'
 import Header from '@/components/layout/Header.astro'
 import Hero from '@/components/sections/Hero.astro'
 import Showcase from '@/components/sections/Showcase.astro'
+import Territory from '@/components/sections/Territory.astro'
+import Faq from '@/components/sections/Faq.astro'
 import UseCases from '@/components/sections/UseCases.astro'
 import Footer from '@/components/layout/Footer.astro'
 ---
@@ -12,7 +14,27 @@ import Footer from '@/components/layout/Footer.astro'
   <main>
     <Hero />
     <Showcase />
+    <Territory />
     <UseCases />
+    <Faq />
   </main>
   <Footer />
 </Layout>
+
+<script>
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('animate-fade-up')
+          observer.unobserve(entry.target)
+        }
+      }
+    })
+    document.querySelectorAll('[data-scroll-reveal]').forEach((element) => {
+      if (element.getBoundingClientRect().top > window.innerHeight) {
+        observer.observe(element)
+      }
+    })
+  }
+</script>

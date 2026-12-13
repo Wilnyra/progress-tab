@@ -11,8 +11,23 @@ import BrowserMockup from '@/components/ui/BrowserMockup.astro'
         Inside the app
       </div>
       <h2 class="font-display text-[2.2rem] font-normal leading-[0.94] text-foreground sm:text-5xl lg:text-6xl">
-        Momentum<br />made visible
+        How Progress Tab works
       </h2>
+    </div>
+
+    <div class="mb-10 grid gap-6 sm:grid-cols-3 sm:gap-10">
+      <div>
+        <h3 class="mb-2 font-semibold">Log a session</h3>
+        <p class="leading-relaxed text-muted">Start the timer on the Progress page, or enter hours and minutes by hand. Add a note about what you worked on.</p>
+      </div>
+      <div>
+        <h3 class="mb-2 font-semibold">Review your week</h3>
+        <p class="leading-relaxed text-muted">Check the chart for daily totals. Open Days to see the individual sessions behind each total.</p>
+      </div>
+      <div>
+        <h3 class="mb-2 font-semibold">See your milestones</h3>
+        <p class="leading-relaxed text-muted">Your profile shows achievements for hours logged, active days, streaks and cells claimed on the map.</p>
+      </div>
     </div>
 
     <div
@@ -21,35 +36,6 @@ import BrowserMockup from '@/components/ui/BrowserMockup.astro'
     >
       <BrowserMockup />
     </div>
+    <p class="mt-4 text-center text-sm text-muted">Sample data from an earlier version of Progress Tab.</p>
   </div>
 </section>
-
-<style>
-  [data-scroll-reveal] {
-    opacity: 0;
-    transform: translateY(44px);
-    transition:
-      opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  [data-scroll-reveal].is-visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-</style>
-
-<script>
-  document.querySelectorAll<HTMLElement>('[data-scroll-reveal]').forEach((el) => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          el.classList.add('is-visible')
-          observer.disconnect()
-        }
-      },
-      { threshold: 0.12 }
-    )
-    observer.observe(el)
-  })
-</script>
