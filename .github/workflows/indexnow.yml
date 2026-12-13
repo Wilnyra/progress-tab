@@ -1,0 +1,49 @@
+name: IndexNow
+
+on:
+  deployment_status:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  notify:
+    if: >-
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+      (github.event.deployment_status.state == 'success' &&
+       github.event.deployment.environment == 'Production' &&
+       github.event.deployment_status.creator.login == 'vercel[bot]')
+    concurrency: indexnow-production
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Restore last successful production snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Only the final step uploads a snapshot. After artifact expiry, bootstrap again.
+          previous=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=indexnow-pages&per_page=1" \
+            --jq '.artifacts[0] | select(.expired == false) | .workflow_run.id // empty')
+          if [ -n "$previous" ]; then
+            gh run download "$previous" --name indexnow-pages --dir "$RUNNER_TEMP/previous"
+          fi
+
+      - name: Check published pages and notify IndexNow
+        id: notify
+        run: python3 scripts/indexnow.py --submit "$RUNNER_TEMP/previous/pages.json" "$RUNNER_TEMP/pages.json"
+
+      - name: "IndexNow result · ${{ steps.notify.outputs.result }}"
+        run: cat "$RUNNER_TEMP/pages.json"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: indexnow-pages
+          path: ${{ runner.temp }}/pages.json
+          if-no-files-found: error
