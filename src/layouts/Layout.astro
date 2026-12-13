@@ -32,13 +32,23 @@ const app = {
   name: 'Progress Tab',
   alternateName: 'The Tab Progress',
   url: APP_URL,
-  applicationCategory: 'ProductivityApplication',
+  applicationCategory: 'UtilitiesApplication',
+  browserRequirements: 'Requires JavaScript and an account to save sessions',
   operatingSystem: 'Web',
   description: DESCRIPTION,
   creator: { '@id': author['@id'] },
   featureList: ['Session timer', 'Manual time entries', 'Daily charts', 'Activity heatmap', 'Streaks', 'Territory map', 'Achievements'],
 }
 const isAuthor = canonicalURL.pathname === '/author/'
+const isStory = canonicalURL.pathname === '/why/'
+const article = {
+  '@type': 'Article',
+  headline: title.split(' | ')[0],
+  description,
+  url: canonicalURL.href,
+  about: { '@id': app['@id'] },
+}
+const mainEntity = isAuthor ? author : app
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -53,13 +63,13 @@ const jsonLd = {
     author,
     app,
     {
-      '@type': isAuthor ? 'ProfilePage' : 'WebPage',
+      '@type': isAuthor ? 'ProfilePage' : isStory ? 'AboutPage' : 'WebPage',
       url: canonicalURL.href,
       name: title,
       description,
       inLanguage: 'en',
       isPartOf: { '@id': new URL('/#website', site).href },
-      mainEntity: { '@id': isAuthor ? author['@id'] : app['@id'] },
+      mainEntity: ogType === 'article' ? article : { '@id': mainEntity['@id'] },
     },
   ],
 }
@@ -114,5 +124,14 @@ const jsonLd = {
   </head>
   <body>
     <slot />
+    <script>
+      import { track } from '@/lib/analytics'
+
+      document.querySelectorAll<HTMLAnchorElement>('a[data-cta]').forEach(link => {
+        link.addEventListener('click', () => {
+          track('open_app', { placement: link.dataset.cta! })
+        })
+      })
+    </script>
   </body>
 </html>

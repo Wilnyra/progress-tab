@@ -1,28 +1,177 @@
-<section aria-labelledby="map-title" class="mx-auto grid max-w-container items-center gap-10 px-5 py-12 sm:px-8 md:grid-cols-2 md:gap-16 lg:px-12">
+---
+import { TRACKER_URL } from '@/lib/config'
+
+// A small, fixed example of the three terrain types in the app.
+const terrain = [
+  '~~...~~~',
+  '~..3..~~',
+  '...~...~',
+  '~..~~.3.',
+]
+---
+
+<section id="map-demo" aria-labelledby="map-title" class="mx-auto grid max-w-container items-center gap-8 px-5 py-16 sm:px-8 md:grid-cols-2 lg:gap-16 lg:px-12">
   <div>
     <h2 id="map-title" class="font-display text-4xl leading-none sm:text-5xl lg:text-6xl">Build your<br />territory map</h2>
     <p class="mt-6 text-lg leading-relaxed text-muted">
-      Once your map is active, each full hour you log in a day earns one credit.
-      Open Map on the Progress page to spend it on a piece of land.
+      Once your map is active, each full hour you log in a day earns one map credit. Spend it on a land cell,
+      or save three for a hard cell. You choose where to grow.
     </p>
-    <a class="mt-6 inline-block font-medium text-momentum hover:underline" href="/territory-map/">How map credits work →</a>
+    <p class="mt-4 leading-relaxed text-muted">
+      Try an example. You’ve read for 25 minutes this morning.
+      Add 35 minutes of practice and claim your first cell.
+    </p>
+    <a class="mt-5 inline-block font-medium text-momentum hover:underline" href="/territory-map/">How credits and missed days work →</a>
   </div>
-  <figure class="rounded-3xl border border-border bg-surface p-6 sm:p-9">
-    <figcaption class="mb-6 text-sm text-muted">Example · Two sessions on the same day</figcaption>
-    <div class="flex items-center justify-between gap-2 text-sm sm:text-base">
-      <span>Morning reading</span><span class="tabular-nums">25 min</span>
+
+  <div class="rounded-3xl border border-border bg-surface p-4 sm:p-7">
+    <div class="flex items-center justify-between gap-2 text-sm text-muted">
+      <span>Sample day · No sign-up</span>
+      <button type="button" id="reset-day" class="py-2 text-foreground hover:underline" hidden>Reset</button>
     </div>
-    <div class="mt-3 mb-5 flex gap-1" aria-hidden="true">
-      {Array.from({ length: 12 }, (_, i) => <span class:list={['h-3 flex-1 rounded-sm', i < 5 ? 'bg-time' : 'bg-border']} />)}
+    <div class="my-4 flex justify-between text-xl font-semibold tabular-nums" aria-live="polite">
+      <span id="demo-time">25 min</span>
+      <span id="demo-credits" class="text-momentum">0 credits</span>
     </div>
-    <div class="flex items-center justify-between gap-2 text-sm sm:text-base">
-      <span>Evening practice</span><span class="tabular-nums">+ 35 min</span>
+    <div id="demo-controls" hidden>
+      <div class="mb-5 grid grid-cols-3 gap-2">
+        {[25, 35, 60].map(minutes => (
+          <button type="button" data-minutes={minutes} class="min-h-11 rounded-lg border border-border text-sm font-medium enabled:hover:border-momentum enabled:hover:text-momentum disabled:opacity-50">
+            +{minutes} min
+          </button>
+        ))}
+      </div>
+      <div class="map" role="group" aria-label="Sample map. Select a land cell to claim it.">
+        {terrain.map((row, y) => [...row].map((cell, x) => (
+          cell === '~' ? <span class="water" aria-hidden="true"></span> :
+            <button type="button" disabled data-cost={cell === '3' ? 3 : 1}
+              aria-label={`Row ${y + 1}, column ${x + 1}, ${cell === '3' ? 'hard land, 3 credits' : 'land, 1 credit'}`}
+            >{cell === '3' ? '3' : ''}</button>
+        )))}
+      </div>
+      <div class="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-xs text-muted">
+        <span><i class="bg-border"></i>Land · 1</span>
+        <span><i class="water"></i>Water</span>
+        <span><i class="bg-momentum"></i>Yours</span>
+      </div>
+      <div class="mt-4 text-sm leading-6" id="demo-hint" role="status">Add 35 minutes to earn a credit.</div>
+      <a href={TRACKER_URL} data-cta="demo" class="mt-3 inline-block font-medium text-momentum hover:underline">Open the tracker →</a>
+      <div class="mt-2 text-xs text-muted">Sign in to save real sessions. The demo uses sample data.</div>
     </div>
-    <div class="mt-3 flex gap-1" aria-hidden="true">
-      {Array.from({ length: 12 }, (_, i) => <span class:list={['h-3 flex-1 rounded-sm', i < 5 ? 'bg-time' : 'bg-momentum']} />)}
-    </div>
-    <div class="mt-7 flex items-center justify-between border-t border-border pt-5 text-lg font-semibold">
-      <span>60 minutes</span><span class="text-momentum">1 map credit</span>
-    </div>
-  </figure>
+    <noscript>
+      <p>Another 35 minutes today brings the total to 60 minutes and earns one credit. You can spend it on one regular land cell.</p>
+    </noscript>
+  </div>
 </section>
+
+<style>
+  .map {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 4px;
+  }
+  .map > * {
+    aspect-ratio: 1;
+    border-radius: 15%;
+  }
+  .map button {
+    @apply bg-border text-sm text-muted;
+  }
+  .map button:enabled {
+    @apply bg-foreground/25 text-foreground hover:bg-momentum/50;
+  }
+  .map button.claimed {
+    @apply bg-momentum text-background;
+  }
+  .water {
+    @apply bg-time/20;
+  }
+  i {
+    display: inline-block;
+    width: 0.7rem;
+    height: 0.7rem;
+    margin-right: 0.4rem;
+    border-radius: 20%;
+  }
+</style>
+
+<script>
+  import { track } from '@/lib/analytics'
+
+  const controls = document.querySelector<HTMLElement>('#demo-controls')!
+  const reset = document.querySelector<HTMLButtonElement>('#reset-day')!
+  const cells = controls.querySelectorAll<HTMLButtonElement>('[data-cost]')
+  const additions = controls.querySelectorAll<HTMLButtonElement>('[data-minutes]')
+  const mapCost = [...cells].reduce((total, cell) => total + Number(cell.dataset.cost), 0)
+  const time = document.querySelector('#demo-time')!
+  const credits = document.querySelector('#demo-credits')!
+  const hint = document.querySelector('#demo-hint')!
+  let minutes = 25
+  let spent = 0
+  let trackedStart = false
+  let trackedClaim = false
+
+  function updateDay() {
+    const available = Math.floor(minutes / 60) - spent
+    time.textContent = minutes + ' min'
+    credits.textContent = available + (available === 1 ? ' credit' : ' credits')
+    for (const button of additions) {
+      button.disabled = available + spent >= mapCost
+    }
+    for (const cell of cells) {
+      cell.disabled = cell.classList.contains('claimed') || Number(cell.dataset.cost) > available
+    }
+    const lastClaim = spent ? 'Territory claimed. ' : ''
+    const remaining = [...cells].filter(cell => !cell.classList.contains('claimed'))
+    if (remaining.length === 0) {
+      hint.textContent = 'All land claimed! Reset to try another day.'
+    } else if (available < 3 && remaining.every(cell => cell.dataset.cost === '3')) {
+      hint.textContent = 'Only hard cells remain. Save 3 credits to claim one.'
+    } else if (available === 0) {
+      hint.textContent = lastClaim + `Add ${60 - minutes % 60} more minutes to earn a credit.`
+    } else if (available < 3) {
+      hint.textContent = lastClaim + 'Choose an empty land cell or save 3 credits for a hard cell.'
+    } else {
+      hint.textContent = lastClaim + 'Choose any available land cell. Hard cells marked 3 cost three credits.'
+    }
+  }
+
+  additions.forEach(button => {
+    button.addEventListener('click', () => {
+      minutes += Number(button.dataset.minutes)
+      updateDay()
+      if (!trackedStart) {
+        trackedStart = true
+        track('map_demo_start')
+      }
+    })
+  })
+
+  cells.forEach(cell => {
+    cell.addEventListener('click', () => {
+      spent += Number(cell.dataset.cost)
+      cell.classList.add('claimed')
+      cell.textContent = '✓'
+      cell.setAttribute('aria-pressed', 'true')
+      updateDay()
+      if (!trackedClaim) {
+        trackedClaim = true
+        track('map_demo_claim')
+      }
+    })
+  })
+
+  reset.addEventListener('click', () => {
+    minutes = 25
+    spent = 0
+    cells.forEach(cell => {
+      cell.classList.remove('claimed')
+      cell.removeAttribute('aria-pressed')
+      cell.textContent = cell.dataset.cost === '3' ? '3' : ''
+    })
+    updateDay()
+  })
+
+  reset.hidden = false
+  controls.hidden = false
+</script>

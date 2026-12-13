@@ -1,11 +1,20 @@
 export const APP_URL = 'https://the-tab-progress.vercel.app/'
+export const TRACKER_URL = new URL('progress', APP_URL).href
 export const DESCRIPTION =
-  'Progress Tab is a gamified time tracker for study and practice. Log sessions, build streaks and claim territory on your map.'
+  'Progress Tab is a web-based study timer. Once your map is active, each full hour in a day earns one credit to claim land.'
 
 export const questions = [
   {
     question: 'Do I need an account?',
     answer: 'Yes. Sign in to save sessions and see your history. The web app opens under the name The Tab Progress.',
+  },
+  {
+    question: 'Can I track several skills separately?',
+    answer: 'Progress Tab combines your activities in one chart. Use a consistent note like “Guitar” for each practice session. Days groups matching notes within a day. There are no separate skill levels or totals by subject across weeks.',
+  },
+  {
+    question: 'What achievements can I unlock?',
+    answer: 'Your first land claim earns the First cell achievement. Other milestones include 10 total hours, 7 active days and a 7-day streak. Active days can be spread out. A streak requires consecutive days.',
   },
   {
     question: 'What if I forgot to start the timer?',
@@ -21,6 +30,6 @@ export const questions = [
   },
   {
     question: 'Can I export my progress?',
-    answer: 'In Settings, choose Export All Data to download a JSON file with your account ID, email, export date, progress entries, photo records and to-dos.',
+    answer: 'In Settings, choose Export All Data to download a JSON file with your account ID, email, export date, progress entries, photo records and to-dos. The export excludes your map and Path milestones.',
   },
 ]

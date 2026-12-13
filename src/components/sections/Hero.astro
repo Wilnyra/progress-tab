@@ -2,7 +2,7 @@
 import Button from '@/components/ui/Button.astro'
 import ArrowRight from '@/components/ui/ArrowRight.astro'
 import MomentumChart from '@/components/chart/MomentumChart.astro'
-import { APP_URL, DESCRIPTION } from '@/lib/config'
+import { TRACKER_URL, DESCRIPTION } from '@/lib/config'
 ---
 
 <section
@@ -17,7 +17,7 @@ import { APP_URL, DESCRIPTION } from '@/lib/config'
         class="font-display text-hero font-normal text-foreground animate-fade-up"
         style="animation-delay:0.05s"
       >
-        Don&rsquo;t track time.<br />Track momentum.
+        Turn study time<br />into territory.
       </h1>
 
       <p
@@ -31,8 +31,12 @@ import { APP_URL, DESCRIPTION } from '@/lib/config'
         class="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4 animate-fade-up sm:mt-11"
         style="animation-delay:0.3s"
       >
-        <Button href={APP_URL} size="lg">
-          Start tracking
+        <a href="#map-demo" class="inline-flex h-12 items-center gap-2 rounded-md bg-foreground px-6 font-medium text-background hover:bg-foreground/90">
+          Try the map
+          <ArrowRight class="h-4 w-4 rotate-90" />
+        </a>
+        <Button href={TRACKER_URL} placement="hero" variant="ghost" size="lg" class="!px-0">
+          Open tracker
           <ArrowRight class="h-4 w-4" />
         </Button>
       </div>

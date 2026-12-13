@@ -1,12 +1,13 @@
 ---
 interface Props {
   href: string
+  placement: string
   variant?: 'solid' | 'ghost'
   size?: 'md' | 'lg'
   class?: string
 }
 
-const { href, variant = 'solid', size = 'md', class: className = '' } =
+const { href, placement, variant = 'solid', size = 'md', class: className = '' } =
   Astro.props
 
 const base =
@@ -27,6 +28,6 @@ const sizes = {
 }
 ---
 
-<a href={href} target="_blank" rel="noopener noreferrer" class={`${base} ${variants[variant]} ${sizes[size]} ${className}`}>
+<a data-cta={placement} href={href} target="_blank" rel="noopener noreferrer" class={`${base} ${variants[variant]} ${sizes[size]} ${className}`}>
   <slot />
 </a>
