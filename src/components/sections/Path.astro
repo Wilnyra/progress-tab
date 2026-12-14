@@ -1,0 +1,36 @@
+---
+import FeatureBlock from '@/components/ui/FeatureBlock.astro'
+
+const milestones = [
+  { date: 'May 24', title: 'Played for a friend', effort: '6h 20m over 9 active days' },
+  { date: 'May 10', title: 'Played my first song all the way through', effort: '9h 35m over 16 active days' },
+  { date: 'Apr 16', title: 'Learned three chords', effort: '2h 15m over 5 active days' },
+]
+---
+
+<FeatureBlock feature="path" reverse>
+  <div class="rounded-3xl border border-border bg-surface p-5 sm:p-8">
+    <p class="mb-6 text-sm text-muted">Path · Sample milestones</p>
+    <ol class="ml-1">
+      {milestones.map(({ date, title, effort }, i) => (
+        <li class="relative border-l border-border pb-6 pl-6 last:border-transparent last:pb-0">
+          <span class="absolute -left-1.5 top-1 h-3 w-3 rounded-full bg-momentum ring-4 ring-surface"></span>
+          <details class="group" open={i === 0}>
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-3 hover:text-momentum">
+              <span class="font-medium">
+                <span class="mb-1 block text-sm font-normal text-muted">{date}</span>
+                {title}
+              </span>
+              <span aria-hidden="true" class="text-xl text-momentum group-open:rotate-45">+</span>
+            </summary>
+            <p class="mt-2 text-sm text-momentum">{effort}</p>
+          </details>
+        </li>
+      ))}
+    </ol>
+  </div>
+</FeatureBlock>
+
+<style>
+  summary::-webkit-details-marker { display: none; }
+</style>

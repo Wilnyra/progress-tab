@@ -3,35 +3,28 @@ export const TRACKER_URL = new URL('progress', APP_URL).href
 export const DESCRIPTION =
   'Progress Tab is a study and practice timer. Grow your territory map, work toward long-term goals and look back at the milestones you’re proud of.'
 
-export const dashboardFeatures = [
-  {
-    title: 'Photos you choose',
-    text: 'Picture a stage you’d love to play on. Paste an HTTPS image link from a supported site into Photos, then scroll through the pictures that make you want to practice.',
-  },
-  {
-    title: 'Todo for long-term goals',
-    text: 'Add a goal like “Learn my first song on guitar.” Keep it on your dashboard as you work on it chord by chord, then check it off when you can play the whole song.',
-  },
-  {
-    title: 'Your milestones in Path',
-    text: 'Record a moment you’re proud of, like playing for a friend for the first time. On a slow day, revisit your timeline and see the hours and active days behind each milestone.',
-  },
-]
-
-export const progressFeatures = [
-  {
-    title: 'Time a session',
-    text: 'Sign in and choose See all on the dashboard’s Progress card. Start the timer or use the plus button to log time by hand. Add a note like “Guitar” to label a session.',
-  },
-  {
+export const features = {
+  days: {
     title: 'Review your day',
-    text: 'Open Days to see what you worked on and for how long. Sessions with the same note share a daily total. Expand a group to review individual sessions and decide what to practice next.',
+    text: 'Open Days to see what you worked on and for how long. Use the same note for each guitar session to see your daily practice total. Expand the group to see when you played.',
   },
-  {
+  streak: {
     title: 'Watch your character change',
     text: 'Log time on consecutive days to build a streak. Your animated character changes a little each day for the first 30 days. Look for a watch on day 8 and a new haircut on day 14.',
   },
-]
+  path: {
+    title: 'Look back at your path',
+    text: 'Record a moment you’re proud of, like playing for a friend for the first time. On a slow day, revisit your Path timeline to see the hours and active days behind each milestone.',
+  },
+  todo: {
+    title: 'Work toward a long-term goal',
+    text: 'Learning a song can take weeks. Keep it on your dashboard in Todo as you practice a few bars at a time. Check it off when you can play the whole song.',
+  },
+  photos: {
+    title: 'Choose your own photos',
+    text: 'What gets you back to practice? Paste an HTTPS image link from a supported site into Photos. Scroll through the pictures you chose whenever you open your dashboard.',
+  },
+}
 
 export const questions = [
   {

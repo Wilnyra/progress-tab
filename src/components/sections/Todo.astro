@@ -1,0 +1,32 @@
+---
+import FeatureBlock from '@/components/ui/FeatureBlock.astro'
+
+const goals = ['Learn my first song on guitar', 'Record an acoustic cover', 'Play a set at an open mic']
+---
+
+<FeatureBlock feature="todo">
+  <fieldset class="min-w-0 rounded-3xl border border-border bg-surface p-5 sm:p-8">
+    <legend class="sr-only">Try checking off sample goals</legend>
+    <div class="mb-4 flex justify-between gap-2 text-sm text-muted">
+      <span>Todo · Sample goals</span>
+      <output class="tabular-nums text-momentum">1 of {goals.length} done</output>
+    </div>
+    {goals.map((goal, i) => (
+      <label class="flex cursor-pointer items-center gap-4 border-t border-border py-5 last:pb-1">
+        <input type="checkbox" checked={i === 0} class="peer h-5 w-5 shrink-0 cursor-pointer accent-momentum" />
+        <span class="peer-checked:text-muted peer-checked:line-through">{goal}</span>
+      </label>
+    ))}
+  </fieldset>
+</FeatureBlock>
+
+<script>
+  const goals = document.querySelectorAll<HTMLInputElement>('#todo input')
+  const count = document.querySelector<HTMLOutputElement>('#todo output')!
+  function updateCount() {
+    const done = Array.from(goals).filter(goal => goal.checked).length
+    count.value = done + ' of ' + goals.length + ' done'
+  }
+  goals.forEach(goal => goal.addEventListener('change', updateCount))
+  updateCount()
+</script>

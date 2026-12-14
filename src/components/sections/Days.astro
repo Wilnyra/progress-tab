@@ -1,0 +1,45 @@
+---
+import FeatureBlock from '@/components/ui/FeatureBlock.astro'
+---
+
+<FeatureBlock feature="days" reverse>
+  <a slot="link" href="/study-time-tracker/" class="mt-5 inline-block font-medium text-momentum hover:underline">See a week of study sessions →</a>
+  <figure class="rounded-3xl border border-border bg-surface p-5 tabular-nums sm:p-8">
+    <figcaption class="flex items-center justify-between gap-2 text-sm text-muted">
+      <span>Days · Sample log</span>
+      <span>3 sessions</span>
+    </figcaption>
+    <div class="mt-5 flex items-baseline justify-between gap-2 text-xl font-semibold">
+      Today <span class="text-3xl text-momentum">1h 20m</span>
+    </div>
+    <div class="mb-4 mt-5 flex h-2 gap-1" aria-hidden="true">
+      <div class="w-3/4 rounded-full bg-momentum"></div>
+      <div class="flex-1 rounded-full bg-time"></div>
+    </div>
+    <details class="group border-b border-border" open>
+      <summary class="flex cursor-pointer list-none items-center gap-2 py-4 font-medium hover:text-momentum">
+        <span class="h-2 w-2 rounded-full bg-momentum"></span>
+        Guitar <span class="text-sm font-normal text-muted">×2</span>
+        <span class="ml-auto">1h</span>
+        <svg aria-hidden="true" class="h-4 w-4 group-open:rotate-180" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="m3 6 5 5 5-5"></path>
+        </svg>
+      </summary>
+      <ul class="space-y-2 pb-4 pl-4 pr-6 text-sm text-muted">
+        <li class="flex justify-between">6:15 pm <span>35 min</span></li>
+        <li class="flex justify-between">8:00 am <span>25 min</span></li>
+      </ul>
+    </details>
+    <div class="flex items-center gap-2 py-4 pr-6 font-medium">
+      <span class="h-2 w-2 rounded-full bg-time"></span>
+      Reading <span class="ml-auto">20 min</span>
+    </div>
+    <p class="mt-2 border-t border-border pt-5 text-sm leading-relaxed text-muted">
+      Both guitar sessions count toward today’s hour of practice. The chart includes your reading time too.
+    </p>
+  </figure>
+</FeatureBlock>
+
+<style>
+  summary::-webkit-details-marker { display: none; }
+</style>

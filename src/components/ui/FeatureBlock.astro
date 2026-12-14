@@ -1,0 +1,22 @@
+---
+import { features } from '@/lib/config'
+
+interface Props {
+  feature: keyof typeof features
+  reverse?: boolean
+}
+
+const { feature, reverse } = Astro.props
+const { title, text } = features[feature]
+---
+
+<section id={feature} aria-labelledby={feature + '-title'} class="mx-auto grid max-w-container items-center gap-8 px-5 py-16 sm:px-8 md:grid-cols-2 lg:gap-16 lg:px-12">
+  <div>
+    <h2 id={feature + '-title'} class="text-balance font-display text-4xl leading-none sm:text-5xl lg:text-6xl">{title}</h2>
+    <p class="mt-6 text-lg leading-relaxed text-muted">{text}</p>
+    <slot name="link" />
+  </div>
+  <div class:list={['min-w-0', { 'md:col-start-1 md:row-start-1': reverse }]}>
+    <slot />
+  </div>
+</section>

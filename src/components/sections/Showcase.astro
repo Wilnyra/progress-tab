@@ -1,78 +1,41 @@
 ---
 import BrowserMockup from '@/components/ui/BrowserMockup.astro'
-import { dashboardFeatures, progressFeatures } from '@/lib/config'
 ---
 
-<section id="showcase" aria-labelledby="showcase-title" class="mx-auto max-w-container px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
-  <h2 id="showcase-title" class="mb-12 text-center font-display text-4xl leading-none sm:mb-16 sm:text-5xl lg:text-6xl">
-    How Progress Tab works
-  </h2>
+<section id="showcase" class="relative py-20 sm:py-28 lg:py-32">
+  <div class="mx-auto w-full max-w-container px-5 sm:px-8 lg:px-12">
 
-  <div class="grid items-center gap-8 md:grid-cols-2 lg:gap-16">
-    <div>
-      <h3 class="text-sm font-semibold uppercase tracking-[0.16em] text-momentum">Your dashboard</h3>
-      {dashboardFeatures.map(({ title, text }) => (
-        <div class="mt-6">
-          <h4 class="mb-1.5 text-xl font-semibold">{title}</h4>
-          <p class="leading-relaxed text-muted">{text}</p>
-        </div>
-      ))}
+    <div data-scroll-reveal class="mb-12 sm:mb-16 text-center">
+      <div class="mb-5 inline-flex items-center gap-2 text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-time">
+        <span class="h-1.5 w-1.5 rounded-full bg-time animate-pulse"></span>
+        Inside the app
+      </div>
+      <h2 class="font-display text-[2.2rem] font-normal leading-[0.94] text-foreground sm:text-5xl lg:text-6xl">
+        How Progress Tab works
+      </h2>
     </div>
-    <figure class="min-w-0">
+
+    <div class="mb-10 grid gap-6 sm:grid-cols-3 sm:gap-10">
+      <div>
+        <h3 class="mb-2 font-semibold">Log a session</h3>
+        <p class="leading-relaxed text-muted">Sign in and open Progress. From the dashboard, choose See all. Start the timer or use the plus button to enter time by hand.</p>
+      </div>
+      <div>
+        <h3 class="mb-2 font-semibold">Review your week</h3>
+        <p class="leading-relaxed text-muted">Compare daily totals on the chart. Switch to the yearly heatmap to see when you practiced most.</p>
+      </div>
+      <div>
+        <h3 class="mb-2 font-semibold">Unlock achievements</h3>
+        <p class="leading-relaxed text-muted">Claim your first cell, reach 10 hours or log 7 active days. Your profile shows which achievements you’ve unlocked.</p>
+      </div>
+    </div>
+
+    <div
+      data-scroll-reveal
+      class="overflow-hidden rounded-3xl border border-border/60 bg-gradient-to-br from-time/15 via-surface to-background p-6 sm:p-10 lg:p-16"
+    >
       <BrowserMockup />
-      <figcaption class="mt-4 text-center text-sm text-muted">Sample data from an earlier version of Progress Tab.</figcaption>
-    </figure>
-  </div>
-
-  <div class="mt-16 grid items-center gap-8 border-t border-border pt-16 md:grid-cols-2 lg:mt-20 lg:gap-16 lg:pt-20">
-    <div class="md:col-start-2">
-      <h3 class="text-sm font-semibold uppercase tracking-[0.16em] text-momentum">Progress</h3>
-      {progressFeatures.map(({ title, text }) => (
-        <div class="mt-6">
-          <h4 class="mb-1.5 text-xl font-semibold">{title}</h4>
-          <p class="leading-relaxed text-muted">{text}</p>
-        </div>
-      ))}
-      <a href="/study-time-tracker/" class="mt-5 inline-block font-medium text-momentum hover:underline">See a week of study sessions →</a>
     </div>
-
-    <figure class="rounded-3xl border border-border bg-surface p-5 tabular-nums sm:p-8 md:col-start-1 md:row-start-1">
-      <figcaption class="flex items-center justify-between gap-2 text-sm text-muted">
-        <span>Days · Sample log</span>
-        <span>3 sessions</span>
-      </figcaption>
-      <div class="mt-5 flex items-baseline justify-between gap-2 text-xl font-semibold">
-        Today <span class="text-3xl text-momentum">1h 20m</span>
-      </div>
-      <div class="mb-4 mt-5 flex h-2 gap-1" aria-hidden="true">
-        <div class="w-3/4 rounded-full bg-momentum"></div>
-        <div class="flex-1 rounded-full bg-time"></div>
-      </div>
-      <details class="group border-b border-border" open>
-        <summary class="flex cursor-pointer list-none items-center gap-2 py-4 font-medium hover:text-momentum">
-          <span class="h-2 w-2 rounded-full bg-momentum"></span>
-          Guitar <span class="text-sm font-normal text-muted">×2</span>
-          <span class="ml-auto">1h</span>
-          <svg aria-hidden="true" class="h-4 w-4 group-open:rotate-180" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
-            <path d="m3 6 5 5 5-5"></path>
-          </svg>
-        </summary>
-        <ul class="space-y-2 pb-4 pl-4 pr-6 text-sm text-muted">
-          <li class="flex justify-between">6:15 pm <span>35 min</span></li>
-          <li class="flex justify-between">8:00 am <span>25 min</span></li>
-        </ul>
-      </details>
-      <div class="flex items-center gap-2 py-4 pr-6 font-medium">
-        <span class="h-2 w-2 rounded-full bg-time"></span>
-        Reading <span class="ml-auto">20 min</span>
-      </div>
-      <p class="mt-2 border-t border-border pt-5 text-sm leading-relaxed text-muted">
-        Both guitar sessions count toward today’s hour of practice. The chart includes your reading time too.
-      </p>
-    </figure>
+    <p class="mt-4 text-center text-sm text-muted">Scroll inside the preview and select the Progress chart. Tap anywhere in Progress to go back.<br />Sample data from an earlier version of Progress Tab.</p>
   </div>
 </section>
-
-<style>
-  summary::-webkit-details-marker { display: none; }
-</style>

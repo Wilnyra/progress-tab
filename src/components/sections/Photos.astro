@@ -1,0 +1,91 @@
+---
+import FeatureBlock from '@/components/ui/FeatureBlock.astro'
+
+// The dashboard screenshot contains four square photos in its first row.
+const photos = [
+  { x: 360, alt: 'A tent and campfire overlooking a river at sunset' },
+  { x: 713, alt: 'A notebook on a windowsill overlooking a city street' },
+  { x: 1066, alt: 'A desk with a laptop, lamp and sketchbooks' },
+  { x: 10, alt: 'A runner with the words “1% better everyday”' },
+]
+---
+
+<FeatureBlock feature="photos" reverse>
+  <figure>
+    <div class="album" aria-live="polite">
+      {photos.map(({ x, alt }, i) => (
+        <div class="photo" role="img" aria-label={alt} aria-hidden={i !== 0 ? 'true' : 'false'}
+          style={`--x: ${x / (1400 - 324) * 100}%`} data-position={i}></div>
+      ))}
+    </div>
+    <figcaption class="flex items-center justify-center gap-5 text-sm text-muted">
+      <button type="button" class="arrow" aria-label="Previous photo" data-step="-1" hidden>←</button>
+      <span>Sample photos · <span id="photo-number">1</span> / {photos.length}</span>
+      <button type="button" class="arrow" aria-label="Next photo" data-step="1" hidden>→</button>
+    </figcaption>
+  </figure>
+</FeatureBlock>
+
+<style>
+  .album {
+    position: relative;
+    aspect-ratio: 1.65;
+    max-width: 32rem;
+    margin-inline: auto;
+    touch-action: pan-y pinch-zoom;
+  }
+  .photo {
+    position: absolute;
+    top: 6%;
+    left: 25%;
+    width: 50%;
+    aspect-ratio: 1;
+    border-radius: 8%;
+    background: url('/images/dashboard.webp') var(--x) 15.22% / 432.1% auto no-repeat;
+    box-shadow: 0 0 0 3px #28282d, 0 12px 30px #0009;
+    opacity: 0;
+    transform: scale(.7);
+  }
+  .photo[data-position="0"] { opacity: 1; z-index: 2; transform: none; }
+  .photo[data-position="1"], .photo[data-position="3"] { opacity: .7; z-index: 1; }
+  .photo[data-position="1"] { transform: translateX(51%) rotate(9deg) scale(.8); }
+  .photo[data-position="3"] { transform: translateX(-51%) rotate(-9deg) scale(.8); }
+  @media (prefers-reduced-motion: no-preference) {
+    .photo { transition: transform .35s ease, opacity .35s ease; }
+  }
+  .arrow {
+    @apply h-11 w-11 rounded-full border border-border text-xl text-foreground hover:border-momentum hover:text-momentum;
+  }
+</style>
+
+<script>
+  const photos = document.querySelectorAll<HTMLElement>('#photos .photo')
+  const number = document.querySelector('#photo-number')!
+  const album = document.querySelector<HTMLElement>('#photos .album')!
+  let current = 0
+  function move(step: number) {
+    current = (current + step + photos.length) % photos.length
+    photos.forEach((photo, i) => {
+      photo.dataset.position = String((i - current + photos.length) % photos.length)
+      photo.setAttribute('aria-hidden', String(i !== current))
+    })
+    number.textContent = String(current + 1)
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('#photos [data-step]').forEach(button => {
+    button.hidden = false
+    button.addEventListener('click', () => move(Number(button.dataset.step)))
+  })
+
+  let startX = 0
+  album.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return
+    startX = event.clientX
+    album.setPointerCapture(event.pointerId)
+  })
+  album.addEventListener('pointerup', event => {
+    if (!event.isPrimary || !album.hasPointerCapture(event.pointerId)) return
+    const distance = event.clientX - startX
+    if (Math.abs(distance) > 40) move(distance < 0 ? 1 : -1)
+  })
+</script>

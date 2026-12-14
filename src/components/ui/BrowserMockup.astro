@@ -1,70 +1,124 @@
-<div class="overflow-hidden rounded-2xl border border-border bg-surface shadow-xl">
-  <div class="flex items-center justify-between gap-2 border-b border-border px-3 py-2 sm:px-4">
-    <span aria-hidden="true" class="flex gap-1.5">
-      <span class="h-2 w-2 rounded-full bg-red-400"></span>
-      <span class="h-2 w-2 rounded-full bg-amber-400"></span>
-      <span class="h-2 w-2 rounded-full bg-green-400"></span>
-    </span>
-    <button id="switch-preview" type="button" class="min-h-11 text-sm font-medium text-momentum hover:underline" aria-controls="app-preview" hidden>
-      Preview Progress →
-    </button>
-  </div>
-  <div id="app-preview" class="relative aspect-[1400/1316] bg-background">
-    <img
-      src="/images/dashboard.webp"
-      alt="Example dashboard with personal photos, a daily time chart, Todo and Path"
-      class="w-full"
-      loading="lazy"
-      width="1400"
-      height="1316"
-    />
-    <div hidden>
-      <img
-        src="/images/progress.webp"
-        alt="Example Progress page with a timer, streak and 30-day chart"
-        class="w-full"
-        loading="lazy"
-        width="1400"
-        height="951"
-      />
-      <p class="px-4 pt-3 text-center text-sm leading-relaxed text-muted sm:pt-5">
-        The chart combines all activities for the selected period.
-      </p>
+---
+import { APP_URL } from '@/lib/config'
+
+interface Props {
+  url?: string
+  class?: string
+}
+
+const { url = APP_URL, class: className = '' } = Astro.props
+
+// Clean display: drop protocol and trailing slash for the address bar.
+const displayUrl = url.replace(/^https?:\/\//, '').replace(/\/$/, '')
+---
+
+<div
+  class={`overflow-hidden rounded-xl border border-border bg-surface shadow-2xl shadow-black/40 ${className}`}
+  style="box-shadow: 0 0 0 5px rgba(255,255,255,0.06), 0 25px 50px rgba(0,0,0,0.4)"
+>
+  <!-- Chrome / top bar -->
+  <div
+    class="flex items-center gap-4 border-b border-border bg-white/[0.03] px-4 py-3"
+  >
+    <!-- Traffic lights -->
+    <div class="flex items-center gap-2">
+      <span class="h-3 w-3 rounded-full bg-[hsl(0_60%_55%)]"></span>
+      <span class="h-3 w-3 rounded-full bg-[hsl(40_70%_55%)]"></span>
+      <span class="h-3 w-3 rounded-full bg-[hsl(140_45%_50%)]"></span>
     </div>
-    <button
-      id="progress-hotspot"
-      type="button"
-      aria-label="Preview Progress"
-      class="absolute inset-x-0 top-[38.4%] h-[32.1%] w-full hover:bg-white/5"
-      hidden
-    ></button>
+
+    <!-- Address bar -->
+    <div
+      class="mx-auto flex h-8 w-full max-w-md items-center gap-2 rounded-md bg-black/30 px-3 text-xs text-muted"
+    >
+      <svg
+        class="h-3.5 w-3.5 shrink-0 opacity-70"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+      </svg>
+      <span class="truncate">{displayUrl}</span>
+    </div>
+
+    <!-- Spacer to balance traffic lights -->
+    <div class="hidden w-[52px] sm:block"></div>
+  </div>
+
+  <!-- Body -->
+  <div id="browser-body" class="aspect-[16/10] w-full overflow-y-auto overflow-x-hidden bg-background px-5">
+    <!-- Wrapper gives the hotspot an anchor for % positioning over the image -->
+    <div class="relative">
+      <img
+        id="browser-img"
+        src="/images/dashboard.webp"
+        alt="Example dashboard with a daily time chart, photos, to-dos and milestones"
+        class="w-full transition-opacity duration-300"
+        loading="lazy"
+        decoding="async"
+        width="1400"
+        height="1316"
+      />
+
+      <!-- Clickable hotspot over the Progress card (y 30%–59% of image height) -->
+      <button
+        id="progress-hotspot"
+        aria-label="Open Progress view"
+        class="absolute inset-x-0 cursor-pointer border-0 bg-transparent p-0 transition-all duration-200 hover:bg-white/5"
+        style="top: 38.4%; height: 32.1%;"
+      ></button>
+    </div>
   </div>
 </div>
 
 <script>
-  const toggle = document.querySelector<HTMLButtonElement>('#switch-preview')!
-  const hotspot = document.querySelector<HTMLButtonElement>('#progress-hotspot')!
-  const dashboard = document.querySelector<HTMLImageElement>('#app-preview > img')!
-  const progress = document.querySelector<HTMLDivElement>('#app-preview > div')!
+  const img     = document.getElementById('browser-img') as HTMLImageElement
+  const hotspot = document.getElementById('progress-hotspot') as HTMLButtonElement
+  const body    = document.getElementById('browser-body') as HTMLDivElement
 
-  function switchPreview() {
-    const showProgress = progress.hidden
-    dashboard.hidden = showProgress
-    progress.hidden = !showProgress
-    hotspot.classList.toggle('showing-progress', showProgress)
-    hotspot.setAttribute('aria-label', showProgress ? 'Back to dashboard' : 'Preview Progress')
-    toggle.textContent = showProgress ? '← Back to dashboard' : 'Preview Progress →'
-  }
+  const dashboardAlt = img.alt
+  let progressLoaded = false
+  let showingProgress = false
 
-  toggle.hidden = false
-  hotspot.hidden = false
-  toggle.addEventListener('click', switchPreview)
-  hotspot.addEventListener('click', switchPreview)
+  hotspot.addEventListener('click', () => {
+    showingProgress = true
+    hotspot.style.display = 'none'
+    img.style.cursor = 'pointer'
+    img.title = 'Click to go back'
+    img.alt = 'Example Progress page with a timer, streak and 30-day chart'
+
+    body.scrollTop = 0
+
+    if (!progressLoaded) {
+      progressLoaded = true
+      const next = new Image()
+      next.onload = () => {
+        img.src = '/images/progress.webp'
+        img.width = 1400
+        img.height = 951
+      }
+      next.src = '/images/progress.webp'
+    } else {
+      img.src = '/images/progress.webp'
+      img.height = 951
+    }
+  })
+
+  img.addEventListener('click', () => {
+    if (!showingProgress) return
+    showingProgress = false
+    body.scrollTop = 0
+    img.src = '/images/dashboard.webp'
+    img.width = 1400
+    img.height = 1316
+    img.style.cursor = ''
+    img.title = ''
+    img.alt = dashboardAlt
+    hotspot.style.display = ''
+  })
 </script>
-
-<style>
-  .showing-progress {
-    top: 0;
-    height: 72.26%;
-  }
-</style>
