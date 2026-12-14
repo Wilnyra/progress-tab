@@ -37,7 +37,19 @@ const app = {
   operatingSystem: 'Web',
   description: DESCRIPTION,
   creator: { '@id': author['@id'] },
-  featureList: ['Session timer', 'Manual time entries', 'Daily charts', 'Activity heatmap', 'Streaks', 'Territory map', 'Achievements'],
+  featureList: [
+    'Personal photo carousel from supported image links',
+    'Todo list for long-term goals',
+    'Path timeline with personal milestones',
+    'Session timer',
+    'Manual time entries',
+    'Daily session log with totals by activity note',
+    'Daily charts',
+    'Activity heatmap',
+    'Streaks and animated character',
+    'Territory map',
+    'Achievements',
+  ],
 }
 const isAuthor = canonicalURL.pathname === '/author/'
 const isStory = canonicalURL.pathname === '/why/'

@@ -9,7 +9,8 @@ Progress Tab is a web app by Ilya Rogachev. The app itself uses the name The Tab
 
 ## Product and guides
 
-- [Home](${site}): timer, manual entries, charts and examples.
+- [Home](${site}): session timer, manual entries, charts and territory map.
+- [Inside the app](${site}#showcase): personal photos by URL, long-term goals in Todo, a Path timeline with personal milestones, daily activity totals and an animated streak character.
 - [Try the territory map](${site}#map-demo): an interactive example using sample minutes, accessible without signing in.
 - [Questions and answers](${site}#faq): signing in, time limits, chart ranges, map credits and JSON export.
 - [Study time tracker](${site}study-time-tracker/): a worked example of logging and reviewing study sessions.
